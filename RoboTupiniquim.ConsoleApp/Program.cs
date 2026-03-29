@@ -1,4 +1,6 @@
-﻿namespace RoboTupiniquim.ConsoleApp;
+﻿using System.Diagnostics.Contracts;
+
+namespace RoboTupiniquim.ConsoleApp;
 
 /*
     1. A posição inicial, dada por 2 inteiros (X e Y) e uma letra (Orientação), separados por espaços.
@@ -16,40 +18,70 @@ class Program
         int posY = 2;
         string direcao = "N";
 
-        Console.WriteLine("------------------");
-        Console.WriteLine("Robô Tupiniquim");
-        Console.WriteLine("------------------");
-
-        Console.WriteLine("\nDigite o comando que deseja executar:");
-        Console.WriteLine(" M - Mover para frente");
-        Console.WriteLine(" E - Girar 90 para a esquerda");
-        Console.WriteLine(" D - Girar 90 para a direita");
-        string? comando = Console.ReadLine(); 
-
+        string comando = ExecutarCabecalho();
         foreach (char acao in comando.ToUpper())
         {
-            if (acao == 'E')
+
+            (posX, posY, direcao) = AlterarPosicao(acao, posX, posY, direcao);
+            Console.Clear();
+        }
+
+    Console.WriteLine($"Posição final: {posX} {posY} {direcao}");
+    }
+    
+    static string ExecutarCabecalho()
+    {
+        Console.WriteLine("- = - = - = - = - = - = -");
+        Console.WriteLine("     Robô Tupiniquim     ");
+        Console.WriteLine("- = - = - = - = - = - = -");
+
+        string? comando;
+
+        while(true)
+        {
+            Console.WriteLine("\nMovimentação possíveis");
+            Console.WriteLine(" M - Mover para frente");
+            Console.WriteLine(" E - Girar 90 para a esquerda");
+            Console.WriteLine(" D - Girar 90 para a direita");
+            Console.WriteLine("- - - - - - - - - - - - - - - - -");
+            Console.WriteLine("\nDigite o comando que deseja executar:");
+            comando = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(comando))
             {
-                if (direcao == "N") direcao = "O";
-                else if (direcao == "O") direcao = "S";
-                else if (direcao == "S") direcao = "L";
-                else if (direcao == "L") direcao = "N";
+                Console.WriteLine("Digite um comando válido!!");
             }
-            else if (acao == 'D')
+            else
             {
-                if (direcao == "N") direcao = "L";
-                else if (direcao == "L") direcao = "S";
-                else if (direcao == "S") direcao = "O";
-                else if (direcao == "O") direcao = "N";
-            }
-            else if (acao == 'M') // Mover para frente
-            {
-                if (direcao == "N") posY++;
-                else if (direcao == "S") posY--;
-                else if (direcao == "L") posX++;
-                else if (direcao == "O") posX--;
+                break;    
             }
         }
-    Console.WriteLine($"Posição final: {posX} {posY} {direcao}");
+        return comando;
+    }
+    static (int, int, string) AlterarPosicao(char acao, int posX, int posY, string direcao)
+    {
+        if (acao == 'E')
+        {
+            if (direcao == "N") direcao = "O";
+            else if (direcao == "O") direcao = "S";
+            else if (direcao == "S") direcao = "L";
+            else if (direcao == "L") direcao = "N";
+        }
+        else if (acao == 'D')
+        {
+            if (direcao == "N") direcao = "L";
+            else if (direcao == "L") direcao = "S";
+            else if (direcao == "S") direcao = "O";
+            else if (direcao == "O") direcao = "N";
+        }
+        else if (acao == 'M')
+        {
+            if (direcao == "N") posY++;
+            else if (direcao == "S") posY--;
+            else if (direcao == "L") posX++;
+            else if (direcao == "O") posX--;
+        }
+
+        return (posX, posY, direcao);
     }
 }
