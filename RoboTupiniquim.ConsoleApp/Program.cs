@@ -13,20 +13,38 @@ class Program
 {
     static void Main(string[] args)
     {   
-
-        int posX = 1;
-        int posY = 2;
-        string direcao = "N";
-
-        string comando = ExecutarCabecalho();
-        foreach (char acao in comando.ToUpper())
+        bool EstaEmExecusao = true;
+        do
         {
-
-            (posX, posY, direcao) = AlterarPosicao(acao, posX, posY, direcao);
+            int posX = 1;
+            int posY = 2;
+            string direcao = "N";
+            
             Console.Clear();
-        }
+            string comando = ExecutarCabecalho();
+            foreach (char acao in comando.ToUpper())
+            {
 
-    Console.WriteLine($"Posição final: {posX} {posY} {direcao}");
+                (posX, posY, direcao) = AlterarPosicao(acao, posX, posY, direcao);
+                Console.Clear();
+            }
+
+            Console.WriteLine($"Posição inicial:    1 2 N");
+            Console.WriteLine($"Posição final:      {posX} {posY} {direcao}");
+
+            Console.WriteLine("\nDeseja jogar novamente? (s/N)");
+            string? ContinuarJogando = Console.ReadLine();
+
+            if (ContinuarJogando.ToUpper() == "S")
+            {
+                continue;
+            }
+            else
+            {
+                EstaEmExecusao = false;
+            }
+        }
+        while(EstaEmExecusao);
     }
     
     static string ExecutarCabecalho()
@@ -46,7 +64,6 @@ class Program
             Console.WriteLine("- - - - - - - - - - - - - - - - -");
             Console.WriteLine("\nDigite o comando que deseja executar:");
             comando = Console.ReadLine();
-
             if (string.IsNullOrWhiteSpace(comando))
             {
                 Console.WriteLine("Digite um comando válido!!");
