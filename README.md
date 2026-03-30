@@ -1,6 +1,6 @@
 ## Introdução
 
-![](.docs\RoboTupiniquim.gif)
+![](.docs/RoboTupiniquim.gif)
 
 O Robô Tupiniquim é uma aplicação de console desenvolvida em C# que simula a movimentação de um robô.
 O programa recebe uma posição inicial e uma sequência de comandos, processsa cada instrução para alterar a direção e a posição do robô.
